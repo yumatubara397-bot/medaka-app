@@ -42,6 +42,9 @@ FUNCS = [
   "bindGoodsFixed","warmUpTepra","sharpenToBlackWhite","tepraFontScale",
   "tepraPrintableDots","tepraPrintableMM","showPrintImage","setPrintImage",
   "refreshFsConnected","installApp","isInstalledApp",
+  # iPhoneで撮る（ラベルのQR・送る・受け取る）
+  "labelQrOn","setLabelQrOn","labelQrText","parseLabelQr","qrRows","labelQrRowsOf","drawQrRows",
+  "loadJsQr","base64ToBlob","phonePullAndReload","phoneLinkUrl",
 ]
 missing = [f for f in FUNCS if has(f) != "function"]
 r.expect(f"{len(FUNCS)}個の関数がすべてある", not missing, "無い: " + ", ".join(missing) if missing else "")
@@ -50,6 +53,13 @@ print("■ テプラの窓口（TepraLink）")
 LINK = ["kind","available","probe","status","connect","android","print","_send"]
 lm = [m for m in LINK if b.ev(f"typeof TepraLink.{m}") != "function"]
 r.expect("必要な手続きがそろっている", not lm, "無い: " + ", ".join(lm) if lm else "")
+
+print("■ iPhoneで撮る（Cam / PhoneIn）")
+PH = ["openPhone","setRemote","showPhoneHead","scan","readQr","pickPhoneItem","nextPhoneItem","sendAll"]
+pm = [m for m in PH if b.ev(f"typeof Cam.{m}") != "function"]
+r.expect("カメラのiPhone用の手続きがそろっている", not pm, "無い: " + ", ".join(pm) if pm else "")
+r.check("受け取りの窓口がある", b.ev("typeof PhoneIn.pull"), "function")
+r.check("QRを作る部品が組み込まれている", b.ev("typeof qrcode"), "function")
 
 print("■ Windowsの窓口（TepraWin）")
 WIN = ["fetchJson","available","isOnline","isBluetoothName","candidates","pick","status",

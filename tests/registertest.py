@@ -84,7 +84,7 @@ r.check("番号に重複なし", b.ev("new Set(regItems().map(x=>x.controlNo)).s
 print("■ テプラ用CSV")
 csv = b.ev("buildTepraCsv(regItems())")
 lines = [l for l in (csv or "").split("\r\n") if l]
-r.check("タイトル行", lines[0], "管理番号,品種,ランク,数量,ラベル")
+r.check("タイトル行", lines[0], "管理番号,品種,ランク,数量,ラベル,QR")
 r.check("行数（タイトル+4件）", len(lines), 5)
 b.ev("regAddBreed('赤,白ラメ','あかしろらめ','TST');regSel.breed=regMasters().breeds.find(x=>x.name==='赤,白ラメ');regSel.step=4;regDoRegister()")
 time.sleep(0.4)
